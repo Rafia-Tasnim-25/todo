@@ -1,0 +1,14 @@
+{% extends "CRUD/base.html" %}
+
+{% block title %}{{ action }} Todo{% endblock %}
+
+{% block content %}
+  <h1>{{ action }} Todo</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Save</button>
+    <a class="btn btn-secondary" href="{% url 'task_list' %}">Cancel</a>
+  </form>
+{% endblock %}
+

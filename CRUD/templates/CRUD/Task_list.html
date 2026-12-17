@@ -1,0 +1,33 @@
+{% extends "CRUD/base.html" %}
+
+{% block title %}tasks{% endblock %}
+
+{% block content %}
+  <h1>task List</h1>
+  <p><a class="btn" href="{% url 'task_create' %}">+ Create task</a></p>
+
+  {% if tasks %}
+    {% for task in tasks %}
+      <div class="card">
+        <div class="{% if task.is_completed %}done{% endif %}">
+          <a href="{% url 'task_detail' task.pk %}"><strong>{{ task.title }}</strong></a>
+        </div>
+        {% if task.description %}
+          <p>{{ task.description }}</p>
+        {% endif %}
+        <div class="meta">
+          Priority: <strong>{{ task.get_priority_display }}</strong> |
+          Status: <strong>{% if task.is_completed %}Completed{% else %}Pending{% endif %}</strong>
+          {% if task.due_at %}| Due: {{ task.due_at }}{% endif %}
+        </div>
+        <div class="meta">
+          <a href="{% url 'task_detail' task.pk %}">View</a> ·
+          <a href="{% url 'task_update' task.pk %}">Edit</a> ·
+          <a href="{% url 'task_delete' task.pk %}" style="color: #b91c1c;">Delete</a>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No tasks yet. Create your first one above.</p>
+  {% endif %}
+{% endblock %}

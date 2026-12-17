@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}task App{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid #ddd; }
+    a { color: #0f52ba; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .btn { display: inline-block; padding: 0.4rem 0.8rem; border: 1px solid #0f52ba; border-radius: 4px; background: #0f52ba; color: #fff; cursor: pointer; font-size: 0.9rem; }
+    .btn-secondary { background: #fff; color: #0f52ba; }
+    .btn-danger { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+    .card { border: 1px solid #e2e8f0; border-radius: 6px; padding: 1rem; margin-bottom: 0.85rem; }
+    .meta { color: #555; font-size: 0.85rem; margin-top: 0.35rem; }
+    .done { text-decoration: line-through; color: #64748b; }
+    form p { margin-bottom: 1rem; }
+    label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+    input[type="text"], textarea, select, input[type="datetime-local"] { width: 100%; padding: 0.45rem; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><a href="{% url 'task_list' %}"><strong>task CRUD</strong></a></div>
+    <nav>
+      <a href="{% url 'task_list' %}">All tasks</a> |
+      <a href="{% url 'task_create' %}">+ New task</a> |
+      <a href="/admin/">Admin</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
